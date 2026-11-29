@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio | Turismo Chile{% endblock %}
+
+{% block content %}
+    <section class="portada">
+        <h1>Experiencias turísticas en Chile</h1>
+        <p>Explora las próximas actividades y revisa sus fechas y cupos.</p>
+        <a class="boton" href="#proximas">Ver próximas experiencias</a>
+    </section>
+
+    <section id="proximas" class="seccion">
+        <h2>Experiencias de los próximos 14 días</h2>
+
+        {% if experiencias_proximas %}
+            <div class="tarjetas">
+                {% for experiencia in experiencias_proximas %}
+                    <article class="tarjeta">
+                        <h3>{{ experiencia.nombre }}</h3>
+                        <p>{{ experiencia.ubicacion }}, {{ experiencia.region }}</p>
+                        <p>Fecha: {{ experiencia.fecha|date:"d/m/Y" }}</p>
+
+                        {% if experiencia.cupos_disponibles %}
+                            <p>Cupos disponibles: {{ experiencia.cupos_disponibles }}</p>
+                        {% else %}
+                            <p>Sin cupos disponibles</p>
+                        {% endif %}
+
+                        {% url 'experiencias:detalle' experiencia.pk as url_detalle %}
+                        {% if url_detalle %}
+                            <a href="{{ url_detalle }}">Ver detalle</a>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="aviso">Por ahora no hay experiencias publicadas para este período.</p>
+        {% endif %}
+    </section>
+{% endblock %}

@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+    color: #20322d;
+    background: #f7f9f6;
+}
+
+.contenedor {
+    width: min(92%, 1050px);
+    margin-inline: auto;
+}
+
+.cabecera,
+footer {
+    background: #17463b;
+    color: white;
+}
+
+.barra,
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.barra {
+    justify-content: space-between;
+    padding-block: 1rem;
+}
+
+.marca {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cabecera a,
+.cabecera button {
+    color: white;
+}
+
+nav button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+}
+
+.portada {
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.4rem;
+    background: #17463b;
+    color: white;
+    text-decoration: none;
+}
+
+.seccion {
+    padding-bottom: 3rem;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+}
+
+.tarjeta,
+.aviso,
+.mensajes {
+    padding: 1.25rem;
+    border: 1px solid #cad6ce;
+    border-radius: 0.6rem;
+    background: white;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+.tarjeta a {
+    color: #175747;
+}
+
+.mensajes {
+    padding-left: 2.5rem;
+}
+
+footer {
+    padding-block: 1rem;
+}
+
+.saltar {
+    position: absolute;
+    left: 0.5rem;
+    top: -5rem;
+    padding: 0.5rem;
+    background: white;
+    color: #17463b;
+}
+
+.saltar:focus {
+    top: 0.5rem;
+}
+
+:focus-visible {
+    outline: 3px solid #cb7200;
+    outline-offset: 3px;
+}

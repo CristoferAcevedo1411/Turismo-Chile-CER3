@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Turismo Chile{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="contenedor barra">
+            <a class="marca" href="{% url 'home' %}">Turismo Chile</a>
+
+            <nav aria-label="Navegación principal">
+                <a href="{% url 'home' %}">Inicio</a>
+
+                {% url 'experiencias:catalogo' as url_catalogo %}
+                {% if url_catalogo %}
+                    <a href="{{ url_catalogo }}">Catálogo</a>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    {% url 'reservas:mis_reservas' as url_reservas %}
+                    {% if url_reservas %}
+                        <a href="{{ url_reservas }}">Mis reservas</a>
+                    {% endif %}
+
+                    {% url 'logout' as url_logout %}
+                    {% if url_logout %}
+                        <form method="post" action="{{ url_logout }}">
+                            {% csrf_token %}
+                            <button type="submit">Cerrar sesión</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    {% url 'login' as url_login %}
+                    {% if url_login %}
+                        <a href="{{ url_login }}">Iniciar sesión</a>
+                    {% endif %}
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" class="contenedor">
+        {% if messages %}
+            <ul class="mensajes" aria-label="Mensajes del sitio">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="contenedor">Turismo Chile</div>
+    </footer>
+</body>
+</html>
