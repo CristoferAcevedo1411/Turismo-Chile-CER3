@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo | Turismo Chile{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>Catálogo de experiencias</h1>
+
+    <form method="get" action="{% url 'experiencias:catalogo' %}">
+        {{ formulario.as_p }}
+        <button class="boton" type="submit">Buscar</button>
+        <a href="{% url 'experiencias:catalogo' %}">Limpiar filtros</a>
+    </form>
+
+    {% if not formulario.errors %}
+        <h2>Resultados</h2>
+
+        <div class="tarjetas">
+            {% for experiencia in experiencias %}
+                <article class="tarjeta">
+                    <h3>
+                        <a href="{{ experiencia.get_absolute_url }}">
+                            {{ experiencia.nombre }}
+                        </a>
+                    </h3>
+
+                    <p>
+                        {{ experiencia.ubicacion }}{% if experiencia.region %}, {{ experiencia.region }}{% endif %}
+                    </p>
+                    <p>Fecha: {{ experiencia.fecha|date:"d/m/Y" }}</p>
+                    <p>Precio por persona: ${{ experiencia.precio_por_persona }} CLP</p>
+
+                    {% if experiencia.ya_paso %}
+                        <p>Actividad finalizada</p>
+                    {% elif experiencia.cupos_disponibles %}
+                        <p>Cupos disponibles: {{ experiencia.cupos_disponibles }}</p>
+                    {% else %}
+                        <p>Sin cupos disponibles</p>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p class="aviso">No se encontraron experiencias para esta búsqueda.</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

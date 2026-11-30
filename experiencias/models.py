@@ -1,5 +1,5 @@
 from datetime import timedelta
-
+from django.urls import reverse
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q, Sum, Value
@@ -92,6 +92,9 @@ class Experiencia(models.Model):
     def __str__(self):
         return f"{self.nombre} ({self.fecha:%d-%m-%Y})"
 
+    def get_absolute_url(self):
+        return reverse("experiencias:detalle", kwargs={"pk": self.pk})
+    
     @property
     def cupos_ocupados(self):
         # si viene del queryset con_cupos() se usa ese valor y no se consulta de nuevo

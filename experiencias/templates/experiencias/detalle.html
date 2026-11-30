@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ experiencia.nombre }} | Turismo Chile{% endblock %}
+
+{% block content %}
+<article class="seccion">
+    <p><a href="{% url 'experiencias:catalogo' %}">Volver al catálogo</a></p>
+
+    <h1>{{ experiencia.nombre }}</h1>
+
+    {% if experiencia.imagen %}
+        <img class="imagen-experiencia"
+             src="{{ experiencia.imagen.url }}"
+             alt="{{ experiencia.nombre }}">
+    {% endif %}
+
+    {{ experiencia.descripcion|linebreaks }}
+
+    <h2>Información de la actividad</h2>
+    <dl>
+        <dt>Ubicación</dt>
+        <dd>{{ experiencia.ubicacion }}{% if experiencia.region %}, {{ experiencia.region }}{% endif %}</dd>
+
+        <dt>Fecha</dt>
+        <dd>{{ experiencia.fecha|date:"d/m/Y" }}</dd>
+
+        {% if experiencia.hora_inicio %}
+            <dt>Hora de inicio</dt>
+            <dd>{{ experiencia.hora_inicio|time:"H:i" }}</dd>
+        {% endif %}
+
+        <dt>Duración</dt>
+        <dd>{{ experiencia.duracion_horas }} horas</dd>
+
+        <dt>Precio por persona</dt>
+        <dd>${{ experiencia.precio_por_persona }} CLP</dd>
+
+        <dt>Cupos disponibles</dt>
+        <dd>{{ experiencia.cupos_disponibles }}</dd>
+    </dl>
+
+    {% if experiencia.ya_paso %}
+        <p class="aviso">Esta actividad ya finalizó.</p>
+    {% elif experiencia.es_reservable %}
+        {% url 'reservas:crear' experiencia.pk as url_reservar %}
+        {% if url_reservar %}
+            <a class="boton" href="{{ url_reservar }}">Reservar cupos</a>
+        {% endif %}
+    {% else %}
+        <p class="aviso">Esta actividad está sin cupos.</p>
+    {% endif %}
+</article>
+{% endblock %}

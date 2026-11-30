@@ -138,3 +138,19 @@ footer {
     outline: 3px solid #cb7200;
     outline-offset: 3px;
 }
+
+.imagen-experiencia {
+    display: block;
+    width: 100%;
+    max-width: 48rem;
+    height: auto;
+    margin-block: 1rem;
+}
+
+.seccion dt {
+    font-weight: 700;
+}
+
+.seccion dd {
+    margin: 0 0 0.75rem;
+}
