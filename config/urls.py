@@ -19,12 +19,15 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from experiencias.views import home
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", home, name="home"),
     path("experiencias/", include("experiencias.urls")),
     path("reservas/", include("reservas.urls")),
+    path("cuentas/login/", auth_views.LoginView.as_view(), name="login"),
+    path("cuentas/logout/", auth_views.LogoutView.as_view(), name="logout"),
 ]
 
 if settings.DEBUG:

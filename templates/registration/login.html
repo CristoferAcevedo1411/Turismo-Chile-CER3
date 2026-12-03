@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión | Turismo Chile{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>Iniciar sesión</h1>
+
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button class="boton" type="submit">Iniciar sesión</button>
+    </form>
+</section>
+{% endblock %}
