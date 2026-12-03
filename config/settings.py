@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "experiencias",
     "reservas",
     "clima",
+    "api",
 ]
 
 MIDDLEWARE = [

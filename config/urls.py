@@ -28,6 +28,7 @@ urlpatterns = [
     path("reservas/", include("reservas.urls")),
     path("cuentas/login/", auth_views.LoginView.as_view(), name="login"),
     path("cuentas/logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("api/", include("api.urls")),
 ]
 
 if settings.DEBUG:
