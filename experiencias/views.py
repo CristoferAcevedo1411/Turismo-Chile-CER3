@@ -24,11 +24,6 @@ def home(request):
         {"experiencias_proximas": tarjetas},
     )
 
-    return render(
-        request,
-        "home.html",
-        {"experiencias_proximas": experiencias_proximas},
-    )
 
 def catalogo(request):
     formulario = FiltroExperienciasForm(request.GET)
