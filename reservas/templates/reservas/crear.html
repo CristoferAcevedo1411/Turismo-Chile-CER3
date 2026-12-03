@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Reservar {{ experiencia.nombre }} | Turismo Chile{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <p><a href="{{ experiencia.get_absolute_url }}">Volver a la experiencia</a></p>
+
+    <h1>Reservar: {{ experiencia.nombre }}</h1>
+
+    <dl>
+        <dt>Fecha</dt>
+        <dd>{{ experiencia.fecha|date:"d/m/Y" }}{% if experiencia.hora_inicio %}, {{ experiencia.hora_inicio|time:"H:i" }}{% endif %}</dd>
+
+        <dt>Precio por persona</dt>
+        <dd>${{ experiencia.precio_por_persona }} CLP</dd>
+
+        <dt>Cupos disponibles</dt>
+        <dd>{{ experiencia.cupos_disponibles }}</dd>
+    </dl>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <p>El costo total se calcula al confirmar: precio por persona × participantes.</p>
+        <button class="boton" type="submit">Confirmar reserva</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Mis reservas | Turismo Chile{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>Mis reservas</h1>
+
+    {% if reservas %}
+        <div class="tarjetas">
+            {% for reserva in reservas %}
+                <article class="tarjeta">
+                    <h2>
+                        <a href="{{ reserva.experiencia.get_absolute_url }}">{{ reserva.experiencia.nombre }}</a>
+                    </h2>
+                    <p>Fecha: {{ reserva.experiencia.fecha|date:"d/m/Y" }}</p>
+                    <p>Participantes: {{ reserva.cantidad_participantes }}</p>
+                    <p>Costo total: ${{ reserva.costo_total }} CLP</p>
+                    <p>Estado: <strong>{{ reserva.get_estado_display }}</strong>
+                        {% if reserva.cancelada_en %}({{ reserva.cancelada_en|date:"d/m/Y H:i" }}){% endif %}
+                    </p>
+
+                    {% if reserva.puede_cancelarse %}
+                        <a href="{% url 'reservas:cancelar' reserva.pk %}">Cancelar reserva</a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="aviso">Todavía no tienes reservas. <a href="{% url 'experiencias:catalogo' %}">Revisa el catálogo</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}
