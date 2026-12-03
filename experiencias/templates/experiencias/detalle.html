@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load formato %}
 
 {% block title %}{{ experiencia.nombre }} | Turismo Chile{% endblock %}
 
@@ -33,7 +34,7 @@
         <dd>{{ experiencia.duracion_horas }} horas</dd>
 
         <dt>Precio por persona</dt>
-        <dd>${{ experiencia.precio_por_persona }} CLP</dd>
+        <dd>${{ experiencia.precio_por_persona|clp }} CLP</dd>
 
         <dt>Cupos disponibles</dt>
         <dd>{{ experiencia.cupos_disponibles }}</dd>

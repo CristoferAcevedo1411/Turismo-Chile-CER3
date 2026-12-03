@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load formato %}
 
 {% block title %}Catálogo | Turismo Chile{% endblock %}
 
@@ -28,7 +29,7 @@
                         {{ experiencia.ubicacion }}{% if experiencia.region %}, {{ experiencia.region }}{% endif %}
                     </p>
                     <p>Fecha: {{ experiencia.fecha|date:"d/m/Y" }}</p>
-                    <p>Precio por persona: ${{ experiencia.precio_por_persona }} CLP</p>
+                    <p>Precio por persona: ${{ experiencia.precio_por_persona|clp }} CLP</p>
 
                     {% if experiencia.ya_paso %}
                         <p>Actividad finalizada</p>

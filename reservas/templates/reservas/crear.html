@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load formato %}
 
 {% block title %}Reservar {{ experiencia.nombre }} | Turismo Chile{% endblock %}
 
@@ -13,7 +14,7 @@
         <dd>{{ experiencia.fecha|date:"d/m/Y" }}{% if experiencia.hora_inicio %}, {{ experiencia.hora_inicio|time:"H:i" }}{% endif %}</dd>
 
         <dt>Precio por persona</dt>
-        <dd>${{ experiencia.precio_por_persona }} CLP</dd>
+        <dd>${{ experiencia.precio_por_persona|clp }} CLP</dd>
 
         <dt>Cupos disponibles</dt>
         <dd>{{ experiencia.cupos_disponibles }}</dd>

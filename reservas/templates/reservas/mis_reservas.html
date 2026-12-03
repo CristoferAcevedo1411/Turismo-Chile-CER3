@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load formato %}
 
 {% block title %}Mis reservas | Turismo Chile{% endblock %}
 
@@ -15,7 +16,7 @@
                     </h2>
                     <p>Fecha: {{ reserva.experiencia.fecha|date:"d/m/Y" }}</p>
                     <p>Participantes: {{ reserva.cantidad_participantes }}</p>
-                    <p>Costo total: ${{ reserva.costo_total }} CLP</p>
+                    <p>Costo total: ${{ reserva.costo_total|clp }} CLP</p>
                     <p>Estado: <strong>{{ reserva.get_estado_display }}</strong>
                         {% if reserva.cancelada_en %}({{ reserva.cancelada_en|date:"d/m/Y H:i" }}){% endif %}
                     </p>
