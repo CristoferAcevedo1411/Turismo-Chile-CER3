@@ -1,0 +1,8 @@
+{% if pronostico %}
+    <p>
+        <strong>Pronóstico:</strong> {{ pronostico.condicion }}.
+        Mínima: {{ pronostico.temp_min }} °C · Máxima: {{ pronostico.temp_max }} °C
+    </p>
+{% else %}
+    <p>Pronóstico no disponible para esta actividad.</p>
+{% endif %}

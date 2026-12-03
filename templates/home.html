@@ -14,12 +14,12 @@
 
         {% if experiencias_proximas %}
             <div class="tarjetas">
-                {% for experiencia in experiencias_proximas %}
+                {% for experiencia, pronostico in experiencias_proximas %}
                     <article class="tarjeta">
                         <h3>{{ experiencia.nombre }}</h3>
                         <p>{{ experiencia.ubicacion }}, {{ experiencia.region }}</p>
                         <p>Fecha: {{ experiencia.fecha|date:"d/m/Y" }}</p>
-
+                        {% include "pronostico.html" %}
                         {% if experiencia.cupos_disponibles %}
                             <p>Cupos disponibles: {{ experiencia.cupos_disponibles }}</p>
                         {% else %}

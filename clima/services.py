@@ -49,6 +49,9 @@ CONDICIONES = {
     99: "Tormenta con granizo intenso",
 }
 
+def fecha_con_pronostico(fecha):
+    hoy = timezone.localdate()
+    return hoy <= fecha <= hoy + timedelta(days=DIAS_PRONOSTICO)
 
 def pronostico_para(experiencia):
     """Devuelve None si la experiencia está fuera de los próximos 14 días,
@@ -57,8 +60,7 @@ def pronostico_para(experiencia):
     Si hay datos: {"temp_min": 8.2, "temp_max": 19.5,
                    "condicion": "Parcialmente nublado", "codigo": 2}
     """
-    hoy = timezone.localdate()
-    if not hoy <= experiencia.fecha <= hoy + timedelta(days=DIAS_PRONOSTICO):
+    if not fecha_con_pronostico(experiencia.fecha):
         return None
 
     clave = f"clima:{experiencia.latitud}:{experiencia.longitud}:{experiencia.fecha}"

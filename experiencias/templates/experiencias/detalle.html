@@ -38,7 +38,9 @@
         <dt>Cupos disponibles</dt>
         <dd>{{ experiencia.cupos_disponibles }}</dd>
     </dl>
-
+    {% if mostrar_clima %}
+        {% include "pronostico.html" %}
+    {% endif %}
     {% if experiencia.ya_paso %}
         <p class="aviso">Esta actividad ya finalizó.</p>
     {% elif experiencia.es_reservable %}

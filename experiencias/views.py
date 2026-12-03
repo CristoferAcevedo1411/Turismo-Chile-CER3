@@ -2,14 +2,26 @@ from django.shortcuts import get_object_or_404, render
 from .models import Experiencia
 from django.db.models import F, Q
 from .forms import FiltroExperienciasForm
+from clima.services import DIAS_PRONOSTICO, fecha_con_pronostico, pronostico_para
 # Create your views here.
 
 def home(request):
     experiencias_proximas = (
         Experiencia.objects.publicadas()
-        .proximas(dias=14)
+        .proximas(dias=DIAS_PRONOSTICO)
         .con_cupos()
         .order_by("fecha", "nombre")
+    )
+
+    tarjetas = []
+    for experiencia in experiencias_proximas:
+        pronostico = pronostico_para(experiencia)
+        tarjetas.append((experiencia, pronostico))
+
+    return render(
+        request,
+        "home.html",
+        {"experiencias_proximas": tarjetas},
     )
 
     return render(
@@ -66,8 +78,10 @@ def detalle(request, pk):
         pk=pk,
     )
 
-    return render(
-        request,
-        "experiencias/detalle.html",
-        {"experiencia": experiencia},
-    )
+    contexto = {
+        "experiencia": experiencia,
+        "mostrar_clima": fecha_con_pronostico(experiencia.fecha),
+        "pronostico": pronostico_para(experiencia),
+    }
+
+    return render(request, "experiencias/detalle.html", contexto)
