@@ -24,6 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("", home, name="home"),
     path("experiencias/", include("experiencias.urls")),
+    path("reservas/", include("reservas.urls")),
 ]
 
 if settings.DEBUG:
